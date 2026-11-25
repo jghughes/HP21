@@ -8,20 +8,32 @@
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/display.css" />
     <link rel="stylesheet" href="css/keypad.css" />
-  </head>
+        <link rel="stylesheet" href="css/simple.css" />  </head>
   <body>
-    <main class="calculator" aria-label="HP-21 style RPN calculator">
+    <main id="calculator" class="calculator" aria-label="HP-21 style RPN calculator">
       <div class="brand-row">
         <span class="brand">hp</span>
         <span class="model">21</span>
+        <button id="view-toggle" type="button" class="view-toggle">Simple</button>
       </div>
 
-      <section id="display" class="display" aria-live="polite">
-        <div id="display-y" class="display-line display-y"></div>
-        <div id="display-x" class="display-line display-x">0.0000</div>
-      </section>
+      <div id="rpn-view">
+        <section id="display" class="display" aria-live="polite">
+          <div id="display-y" class="display-line display-y"></div>
+          <div id="display-x" class="display-line display-x">0.0000</div>
+        </section>
 
-      <div id="keypad" class="keypad"></div>
+        <div id="keypad" class="keypad"></div>
+      </div>
+
+      <div id="simple-view" class="simple-view" hidden>
+        <section class="display" aria-live="polite">
+          <div id="simple-display-y" class="display-line display-y"></div>
+          <div id="simple-display-x" class="display-line display-x">0</div>
+        </section>
+
+        <div id="simple-keypad" class="simple-keypad"></div>
+      </div>
     </main>
 
     <script type="module" src="dist/ui/app.js"></script>

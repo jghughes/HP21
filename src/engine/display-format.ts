@@ -17,6 +17,22 @@ export function formatSecondary(value: number, settings: Settings): string {
   return formatFixed(value, settings.decimalPlaces);
 }
 
+/** Settings-independent formatting for the simple four-function view: up to 10 significant digits, no trailing zeros. */
+export function formatGeneral(value: number): string {
+  if (!Number.isFinite(value)) {
+    return "Error";
+  }
+  if (value === 0) {
+    return "0";
+  }
+  const magnitude = Math.abs(value);
+  if (magnitude >= 1e10 || magnitude < 1e-9) {
+    const [mantissa, exponent] = value.toExponential(6).split("e");
+    return `${mantissa!.replace(/\.?0+$/, "")}E${exponent}`;
+  }
+  return String(Number(value.toPrecision(MAX_SIGNIFICANT_DIGITS)));
+}
+
 export function formatNumber(value: number, settings: Settings): string {
   if (!Number.isFinite(value)) {
     return "Error";

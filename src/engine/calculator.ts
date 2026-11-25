@@ -6,7 +6,7 @@ import { Stack } from "./stack.js";
 import * as ops from "./operations.js";
 import { isCalcError } from "./errors.js";
 import { type Settings, loadSettings, saveSettings } from "./settings.js";
-import { type DisplayState, formatNumber, formatSecondary } from "./display-format.js";
+import { type DisplayState, formatGeneral, formatNumber, formatSecondary } from "./display-format.js";
 
 type PendingModeKey = DisplayMode | null;
 
@@ -144,6 +144,18 @@ export class Calculator {
       : formatNumber(this.stack.x, this.settings);
     const yLine = formatSecondary(this.stack.y, this.settings);
     return { xLine: xValue, yLine, isError: false };
+  }
+
+  /** X register as plain text (raw entry while typing), independent of FIX/SCI/ENG settings. */
+  getPlainXText(): string {
+    if (this.isError) {
+      return "Error";
+    }
+    return this.entryInProgress ? this.currentEntryDisplayText() : formatGeneral(this.stack.x);
+  }
+
+  getPlainYText(): string {
+    return this.isError ? "" : formatGeneral(this.stack.y);
   }
 
   getSettings(): Settings {
