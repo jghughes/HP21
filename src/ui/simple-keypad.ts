@@ -12,7 +12,8 @@ interface SimpleKeyDef {
 }
 
 export const SIMPLE_KEY_LAYOUT: readonly SimpleKeyDef[] = [
-  { id: "enter", label: "ENTER", kind: "enter", wide: true, command: { kind: "enter" } },
+  { id: "chs", label: "CHS", kind: "function", command: { kind: "chs" } },
+  { id: "clx", label: "CLX", kind: "function", command: { kind: "clx" } },
   { id: "clearall", label: "CLEAR", kind: "function", command: { kind: "clearAll" } },
   { id: "div", label: "\u00f7", kind: "operator", command: { kind: "div" } },
 
@@ -33,8 +34,7 @@ export const SIMPLE_KEY_LAYOUT: readonly SimpleKeyDef[] = [
 
   { id: "0", label: "0", kind: "digit", command: { kind: "digit", value: "0" } },
   { id: "decimal", label: ".", kind: "digit", command: { kind: "decimalPoint" } },
-  { id: "chs", label: "CHS", kind: "function", command: { kind: "chs" } },
-  { id: "clx", label: "CLX", kind: "function", command: { kind: "clx" } },
+  { id: "enter", label: "ENTER", kind: "enter", wide: true, command: { kind: "enter" } },
 ];
 
 /** Command kinds reachable from the simple keypad; the keyboard is restricted to these in that view. */
